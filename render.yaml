@@ -1,0 +1,30 @@
+databases:
+  - name: portfolio-duo-db
+    databaseName: portfolio_duo
+    plan: free
+    user: portfolio_duo
+
+services:
+  - type: web
+    name: portfolio-duo
+    runtime: docker
+    plan: free
+    rootDir: portfolio-duo
+    healthCheckPath: /
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: portfolio-duo-db
+          property: connectionString
