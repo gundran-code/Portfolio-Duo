@@ -9,7 +9,6 @@ services:
     name: portfolio-duo
     runtime: docker
     plan: free
-    rootDir: portfolio-duo
     healthCheckPath: /
     envVars:
       - key: APP_KEY
